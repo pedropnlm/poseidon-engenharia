@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>POSEIDON ARQENG | Engenharia Civil Premium</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0A0A0A;
+  --bg2:#121212;
+  --card:#181818;
+  --orange:#FF8C00;
+  --orange2:#ffab3d;
+  --white:#ffffff;
+  --gray:#9c9c9c;
+  --gray2:#d9d9d9;
+  --border:rgba(255,140,0,.18);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+}
+
+::-webkit-scrollbar{
+  width:4px;
+}
+
+::-webkit-scrollbar-track{
+  background:#111;
+}
+
+::-webkit-scrollbar-thumb{
+  background:var(--orange);
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  z-index:9999;
+  opacity:.35;
+}
+
+/* HEADER */
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:1000;
+  height:85px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  transition:.4s;
+}
+
+header.scrolled{
+  background:rgba(10,10,10,.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  text-decoration:none;
+}
+
+.logo img{
+  height:55px;
+  width:auto;
+  object-fit:contain;
+}
+
+.logo-text{
+  display:flex;
+  flex-direction:column;
+}
+
+.logo-title{
+  font-family:'Oswald',sans-serif;
+  font-size:22px;
+  letter-spacing:3px;
+  color:#fff;
+  line-height:1;
+}
+
+.logo-sub{
+  font-family:'Oswald',sans-serif;
+  font-size:10px;
+  letter-spacing:4px;
+  color:var(--orange);
+  margin-top:5px;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:42px;
+}
+
+nav a{
+  text-decoration:none;
+  color:var(--gray2);
+  font-family:'Oswald',sans-serif;
+  font-size:13px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  position:relative;
+  transition:.3s;
+}
+
+nav a::after{
+  content:'';
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  width:0;
+  height:1px;
+  background:var(--orange);
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#fff;
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+.nav-btn{
+  background:var(--orange);
+  color:#000 !important;
+  padding:12px 24px;
+  font-weight:700 !important;
+}
+
+.nav-btn::after{
+  display:none;
+}
+
+.hamburger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  z-index:1200;
+}
+
+.hamburger span{
+  width:28px;
+  height:2px;
+  background:#fff;
+  transition:.3s;
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+
+.hero-bg{
+  position:absolute;
+  inset:0;
+  background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1800&auto=format&fit=crop');
+  background-size:cover;
+  background-position:center;
+  transform:scale(1.08);
+  transition:transform 8s ease;
+}
+
+.hero-bg.loaded{
+  transform:scale(1);
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:
+  linear-gradient(
+  135deg,
+  rgba(10,10,10,.95) 0%,
+  rgba(10,10,10,.72) 45%,
+  rgba(10,10,10,.94) 100%
+  );
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  padding:0 6%;
+  max-width:900px;
+}
+
+.hero-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:28px;
+}
+
+.hero-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--orange);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(.7);opacity:.5;}
+}
+
+.hero-tag span{
+  font-family:'Oswald',sans-serif;
+  letter-spacing:4px;
+  font-size:12px;
+  color:var(--orange);
+  text-transform:uppercase;
+}
+
+.hero h1{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(50px,8vw,100px);
+  line-height:.92;
+  text-transform:uppercase;
+  margin-bottom:24px;
+}
+
+.hero h1 span{
+  color:var(--orange);
+  display:block;
+}
+
+.hero p{
+  color:var(--gray2);
+  font-size:18px;
+  line-height:1.8;
+  max-width:650px;
+  margin-bottom:45px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.btn-primary{
+  background:var(--orange);
+  color:#000;
+  font-family:'Oswald',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:14px;
+  font-weight:700;
+  padding:18px 36px;
+}
+
+.btn-primary:hover{
+  transform:translateY(-3px);
+  background:var(--orange2);
+}
+
+.btn-outline{
+  border:1px solid rgba(255,255,255,.18);
+  color:#fff;
+  padding:18px 30px;
+  font-family:'Oswald',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:2px;
+}
+
+.btn-outline:hover{
+  border-color:var(--orange);
+  color:var(--orange);
+}
+
+.scroll-indicator{
+  position:absolute;
+  bottom:35px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+
+.scroll-indicator span{
+  color:var(--gray);
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
+
+.scroll-line{
+  width:1px;
+  height:60px;
+  background:linear-gradient(to bottom,var(--orange),transparent);
+  animation:scroll 2s infinite;
+}
+
+@keyframes scroll{
+  0%{
+    transform:scaleY(0);
+    transform-origin:top;
+  }
+  50%{
+    transform:scaleY(1);
+    transform-origin:top;
+  }
+  51%{
+    transform-origin:bottom;
+  }
+  100%{
+    transform:scaleY(0);
+    transform-origin:bottom;
+  }
+}
+
+/* SECTIONS */
+
+section{
+  padding:110px 6%;
+}
+
+.section-label{
+  font-family:'Oswald',sans-serif;
+  font-size:11px;
+  letter-spacing:5px;
+  color:var(--orange);
+  text-transform:uppercase;
+  margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.section-label::before{
+  content:'';
+  width:35px;
+  height:1px;
+  background:var(--orange);
+}
+
+.section-title{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(38px,5vw,65px);
+  line-height:1;
+  text-transform:uppercase;
+  margin-bottom:22px;
+}
+
+.section-description{
+  color:var(--gray);
+  line-height:1.9;
+  max-width:650px;
+  font-size:15px;
+}
+
+/* STATS */
+
+.stats{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:2px;
+}
+
+.stat-card{
+  background:var(--card);
+  padding:50px 35px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.stat-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(255,140,0,.08);
+  transform:scaleY(0);
+  transform-origin:bottom;
+  transition:.4s;
+}
+
+.stat-card:hover::before{
+  transform:scaleY(1);
+}
+
+.stat-icon{
+  font-size:38px;
+  margin-bottom:18px;
+  position:relative;
+}
+
+.stat-number{
+  font-family:'Oswald',sans-serif;
+  font-size:52px;
+  color:var(--orange);
+  margin-bottom:10px;
+  position:relative;
+}
+
+.stat-text{
+  color:var(--gray);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:12px;
+  position:relative;
+}
+
+/* SERVICES */
+
+.services{
+  background:var(--bg);
+}
+
+.services-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-bottom:60px;
+  gap:30px;
+  flex-wrap:wrap;
+}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+}
+
+.service-card{
+  position:relative;
+  min-height:500px;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+  padding:40px;
+}
+
+.service-bg{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  transition:transform .7s ease;
+}
+
+.service-card:hover .service-bg{
+  transform:scale(1.08);
+}
+
+.service-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.96),rgba(0,0,0,.3));
+}
+
+.service-content{
+  position:relative;
+  z-index:2;
+}
+
+.service-number{
+  color:var(--orange);
+  font-family:'Oswald',sans-serif;
+  letter-spacing:4px;
+  font-size:11px;
+  margin-bottom:16px;
+}
+
+.service-icon{
+  font-size:42px;
+  margin-bottom:18px;
+  display:block;
+}
+
+.service-title{
+  font-family:'Oswald',sans-serif;
+  font-size:38px;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+
+.service-text{
+  color:var(--gray2);
+  line-height:1.8;
+  font-size:14px;
+}
+
+/* ABOUT */
+
+.about{
+  background:var(--bg2);
+  padding:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+
+.about-image{
+  position:relative;
+  min-height:700px;
+}
+
+.about-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.about-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to right,transparent,rgba(18,18,18,.95));
+}
+
+.about-content{
+  padding:90px 7%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.about-text{
+  color:var(--gray2);
+  line-height:2;
+  margin-bottom:24px;
+  font-size:15px;
+}
+
+.about-text strong{
+  color:var(--orange);
+}
+
+.about-features{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+  margin:38px 0 45px;
+}
+
+.about-feature{
+  display:flex;
+  gap:14px;
+}
+
+.about-feature-icon{
+  width:38px;
+  height:38px;
+  border:1px solid var(--border);
+  color:var(--orange);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+.about-feature h4{
+  font-size:15px;
+  margin-bottom:4px;
+}
+
+.about-feature p{
+  color:var(--gray);
+  font-size:13px;
+  line-height:1.6;
+}
+
+/* PORTFOLIO */
+
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:4px;
+  margin-top:60px;
+}
+
+.portfolio-item{
+  position:relative;
+  overflow:hidden;
+  min-height:340px;
+}
+
+.portfolio-item:first-child{
+  grid-column:span 2;
+}
+
+.portfolio-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .6s ease;
+}
+
+.portfolio-item:hover img{
+  transform:scale(1.06);
+}
+
+.portfolio-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.92),transparent);
+  display:flex;
+  align-items:flex-end;
+  padding:28px;
+}
+
+.portfolio-content span{
+  color:var(--orange);
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  display:block;
+  margin-bottom:8px;
+}
+
+.portfolio-content h3{
+  font-family:'Oswald',sans-serif;
+  font-size:24px;
+  text-transform:uppercase;
+}
+
+/* CONTACT */
+
+.contact{
+  position:relative;
+  background:var(--bg2);
+  overflow:hidden;
+}
+
+.contact::before{
+  content:'POSEIDON';
+  position:absolute;
+  right:-40px;
+  top:50%;
+  transform:translateY(-50%);
+  font-family:'Oswald',sans-serif;
+  font-size:220px;
+  color:rgba(255,140,0,.03);
+  pointer-events:none;
+}
+
+.contact-inner{
+  position:relative;
+  max-width:1000px;
+  margin:auto;
+  text-align:center;
+}
+
+.contact-title{
+  font-family:'Oswald',sans-serif;
+  font-size:clamp(42px,6vw,76px);
+  text-transform:uppercase;
+  line-height:1;
+  margin-bottom:24px;
+}
+
+.contact-title span{
+  color:var(--orange);
+}
+
+.contact-text{
+  color:var(--gray2);
+  max-width:700px;
+  margin:auto auto 60px;
+  line-height:1.8;
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  margin-bottom:50px;
+}
+
+.contact-card{
+  background:var(--card);
+  padding:45px 30px;
+  text-decoration:none;
+  color:#fff;
+  transition:.3s;
+}
+
+.contact-card:hover{
+  transform:translateY(-5px);
+  background:#1e1e1e;
+}
+
+.contact-icon{
+  font-size:30px;
+  margin-bottom:16px;
+}
+
+.contact-label{
+  color:var(--orange);
+  font-family:'Oswald',sans-serif;
+  letter-spacing:3px;
+  font-size:11px;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+.contact-value{
+  color:var(--gray2);
+  line-height:1.6;
+}
+
+/* FOOTER */
+
+footer{
+  padding:35px 6%;
+  border-top:1px solid rgba(255,140,0,.08);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.footer-brand{
+  font-family:'Oswald',sans-serif;
+  font-size:22px;
+  letter-spacing:3px;
+}
+
+.footer-brand span{
+  color:var(--orange);
+}
+
+.footer-copy{
+  color:var(--gray);
+  font-size:12px;
+}
+
+/* FLOATING WA */
+
+.whatsapp-float{
+  position:fixed;
+  right:28px;
+  bottom:28px;
+  z-index:9999;
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  background:#25D366;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 30px rgba(37,211,102,.4);
+  animation:floatPulse 2s infinite;
+}
+
+@keyframes floatPulse{
+  0%{
+    transform:scale(1);
+  }
+  50%{
+    transform:scale(1.08);
+  }
+  100%{
+    transform:scale(1);
+  }
+}
+
+.whatsapp-float svg{
+  width:30px;
+  height:30px;
+  fill:#fff;
+}
+
+/* ANIMATION */
+
+.fade-in{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .8s ease;
+}
+
+.fade-in.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:980px){
+
+  .hamburger{
+    display:flex;
+  }
+
+  nav{
+    position:fixed;
+    inset:0;
+    background:rgba(10,10,10,.98);
+    backdrop-filter:blur(20px);
+    flex-direction:column;
+    justify-content:center;
+    transform:translateX(100%);
+    transition:.4s;
+  }
+
+  nav.open{
+    transform:translateX(0);
+  }
+
+  nav a{
+    font-size:28px;
+  }
+
+  .stats-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .services-grid{
+    grid-template-columns:1fr;
+  }
+
+  .about{
+    grid-template-columns:1fr;
+  }
+
+  .about-image{
+    min-height:420px;
+  }
+
+  .portfolio-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .portfolio-item:first-child{
+    grid-column:span 2;
+  }
+
+  .contact-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+@media(max-width:650px){
+
+  section{
+    padding:85px 6%;
+  }
+
+  .hero h1{
+    font-size:54px;
+  }
+
+  .hero p{
+    font-size:15px;
+  }
+
+  .hero-actions{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .stats-grid{
+    grid-template-columns:1fr;
+  }
+
+  .portfolio-grid{
+    grid-template-columns:1fr;
+  }
+
+  .portfolio-item:first-child{
+    grid-column:span 1;
+  }
+
+  .about-features{
+    grid-template-columns:1fr;
+  }
+
+  footer{
+    flex-direction:column;
+    text-align:center;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header id="header">
+
+  <a href="#inicio" class="logo">
+
+    <img src="logo-poseidon.png" alt="POSEIDON ARQENG"
+    onerror="this.style.display='none';">
+
+    <div class="logo-text">
+      <span class="logo-title">POSEIDON</span>
+      <span class="logo-sub">ARQENG</span>
+    </div>
+
+  </a>
+
+  <nav id="nav">
+    <a href="#inicio" onclick="closeMenu()">Início</a>
+    <a href="#servicos" onclick="closeMenu()">Serviços</a>
+    <a href="#portfolio" onclick="closeMenu()">Portfólio</a>
+    <a href="#contato" onclick="closeMenu()">Contato</a>
+
+    <a href="https://wa.me/5561991230947?text=Ol%C3%A1%20Wesley!%20Vi%20o%20site%20da%20Poseidon%20ArqEng%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20meu%20projeto."
+    target="_blank"
+    class="nav-btn"
+    onclick="closeMenu()">
+      Orçamento
+    </a>
+  </nav>
+
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+
+    <div class="hero-tag fade-in">
+      <div class="hero-dot"></div>
+      <span>Engenharia Civil Premium · Brasília DF</span>
+    </div>
+
+    <h1 class="fade-in">
+      Referência em
+      <span>Excelência e Inovação</span>
+    </h1>
+
+    <p class="fade-in">
+      Transforme seus projetos em realidade com um time de especialistas dedicados. Soluções modernas em construção civil, reforma e projetos de alto padrão.
+    </p>
+
+    <div class="hero-actions fade-in">
+
+      <a href="https://wa.me/5561991230947?text=Ol%C3%A1%20Wesley!%20Vi%20o%20site%20da%20Poseidon%20ArqEng%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20meu%20projeto."
+      target="_blank"
+      class="btn btn-primary">
+        SOLICITAR ORÇAMENTO AGORA →
+      </a>
+
+      <a href="#servicos" class="btn btn-outline">
+        Conheça os Serviços
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Rolar</span>
+    <div class="scroll-line"></div>
+  </div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+
+  <div class="stats-grid">
+
+    <div class="stat-card fade-in">
+      <div class="stat-icon">🏗️</div>
+      <div class="stat-number">+8.000</div>
+      <div class="stat-text">m² de Obra Executada</div>
+    </div>
+
+    <div class="stat-card fade-in">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-number">+5</div>
+      <div class="stat-text">Anos Concretizando Sonhos</div>
+    </div>
+
+    <div class="stat-card fade-in">
+      <div class="stat-icon">💰</div>
+      <div class="stat-number">+1,5M</div>
+      <div class="stat-text">em Obras Geridas</div>
+    </div>
+
+    <div class="stat-card fade-in">
+      <div class="stat-icon">🏠</div>
+      <div class="stat-number">100%</div>
+      <div class="stat-text">Construção e Reforma</div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="servicos">
+
+  <div class="services-top">
+
+    <div>
+      <div class="section-label fade-in">O que fazemos</div>
+
+      <h2 class="section-title fade-in">
+        Construção Civil
+        <br>
+        de Alto Padrão
+      </h2>
+    </div>
+
+    <p class="section-description fade-in">
+      A POSEIDON ARQENG entrega soluções completas em engenharia civil, unindo inovação, acabamento premium e gestão eficiente em cada obra.
+    </p>
+
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card fade-in">
+
+      <div class="service-bg"
+      style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop')"></div>
+
+      <div class="service-overlay"></div>
+
+      <div class="service-content">
+
+        <div class="service-number">01</div>
+
+        <span class="service-icon">🏗️</span>
+
+        <h3 class="service-title">Construção</h3>
+
+        <p class="service-text">
+          Execução completa de obras residenciais e comerciais com alto padrão de qualidade, cronograma rigoroso e gestão técnica especializada.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="service-card fade-in">
+
+      <div class="service-bg"
+      style="background-image:url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=1200&auto=format&fit=crop')"></div>
+
+      <div class="service-overlay"></div>
+
+      <div class="service-content">
+
+        <div class="service-number">02</div>
+
+        <span class="service-icon">🔨</span>
+
+        <h3 class="service-title">Reforma</h3>
+
+        <p class="service-text">
+          Modernização de ambientes residenciais e comerciais com acabamento sofisticado, funcionalidade e valorização do imóvel.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="service-card fade-in">
+
+      <div class="service-bg"
+      style="background-image:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=80&w=1200&auto=format&fit=crop')"></div>
+
+      <div class="service-overlay"></div>
+
+      <div class="service-content">
+
+        <div class="service-number">03</div>
+
+        <span class="service-icon">📐</span>
+
+        <h3 class="service-title">Projeto</h3>
+
+        <p class="service-text">
+          Desenvolvimento de projetos personalizados com soluções inteligentes, arquitetura moderna e foco total na experiência do cliente.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="sobre">
+
+  <div class="about-image fade-in">
+
+    <img src="https://images.unsplash.com/photo-1590725140246-20acddc1ec6d?q=80&w=1400&auto=format&fit=crop"
+    alt="Poseidon Engenharia">
+
+    <div class="about-overlay"></div>
+
+  </div>
+
+  <div class="about-content">
+
+    <div class="section-label fade-in">
+      Sobre a Empresa
+    </div>
+
+    <h2 class="section-title fade-in">
+      Compromisso com
+      <span style="color:var(--orange)">Qualidade</span>
+    </h2>
+
+    <p class="about-text fade-in">
+      A <strong>POSEIDON ARQENG</strong>, liderada pelo Engenheiro Civil Wesley Oliveira, atua no mercado com foco em excelência, inovação e soluções inteligentes para obras residenciais e comerciais.
+    </p>
+
+    <p class="about-text fade-in">
+      Nosso compromisso é transformar projetos em realidade através de um atendimento próximo, gestão eficiente e execução impecável em cada detalhe da obra.
+    </p>
+
+    <div class="about-features fade-in">
+
+      <div class="about-feature">
+        <div class="about-feature-icon">✦</div>
+
+        <div>
+          <h4>Gestão Completa</h4>
+          <p>Planejamento e execução do início ao fim.</p>
+        </div>
+      </div>
+
+      <div class="about-feature">
+        <div class="about-feature-icon">✦</div>
+
+        <div>
+          <h4>Alta Qualidade</h4>
+          <p>Acabamentos premium e fornecedores confiáveis.</p>
+        </div>
+      </div>
+
+      <div class="about-feature">
+        <div class="about-feature-icon">✦</div>
+
+        <div>
+          <h4>Equipe Especializada</h4>
+          <p>Profissionais qualificados e experientes.</p>
+        </div>
+      </div>
+
+      <div class="about-feature">
+        <div class="about-feature-icon">✦</div>
+
+        <div>
+          <h4>Atendimento Transparente</h4>
+          <p>Acompanhamento completo em todas as etapas.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <a href="https://wa.me/5561991230947?text=Ol%C3%A1%20Wesley!%20Vi%20o%20site%20da%20Poseidon%20ArqEng%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20meu%20projeto."
+    target="_blank"
+    class="btn btn-primary fade-in"
+    style="width:fit-content;">
+      SOLICITAR ORÇAMENTO AGORA →
+    </a>
+
+  </div>
+
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio">
+
+  <div class="section-label fade-in">
+    Projetos Executados
+  </div>
+
+  <h2 class="section-title fade-in">
+    Portfólio
+  </h2>
+
+  <p class="section-description fade-in">
+    Conheça alguns estilos de obras modernas e sofisticadas alinhadas ao padrão de excelência da POSEIDON ARQENG.
+  </p>
+
+  <div class="portfolio-grid">
+
+    <div class="portfolio-item fade-in">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1400&auto=format&fit=crop">
+
+      <div class="portfolio-overlay">
+        <div class="portfolio-content">
+          <span>Residencial</span>
+          <h3>Casa Alto Padrão</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-item fade-in">
+      <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="portfolio-overlay">
+        <div class="portfolio-content">
+          <span>Reforma</span>
+          <h3>Interior Moderno</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-item fade-in">
+      <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?q=80&w=1200&auto=format&fit=crop">
+
+      <div class="portfolio-overlay">
+        <div class="portfolio-content">
+          <span>Comercial</span>
+          <h3>Projeto Premium</h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contato">
+
+  <div class="contact-inner">
+
+    <div class="section-label fade-in"
+    style="justify-content:center;">
+      Entre em Contato
+    </div>
+
+    <h2 class="contact-title fade-in">
+      Vamos Construir
+      <br>
+      <span>Juntos?</span>
+    </h2>
+
+    <p class="contact-text fade-in">
+      Solicite agora um orçamento personalizado para sua construção, reforma ou projeto arquitetônico.
+    </p>
+
+    <div class="contact-grid">
+
+      <a href="https://wa.me/5561991230947?text=Ol%C3%A1%20Wesley!%20Vi%20o%20site%20da%20Poseidon%20ArqEng%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20meu%20projeto."
+      target="_blank"
+      class="contact-card fade-in">
+
+        <div class="contact-icon">💬</div>
+
+        <div class="contact-label">WhatsApp</div>
+
+        <div class="contact-value">
+          (61) 99123-0947
+        </div>
+
+      </a>
+
+      <a href="https://www.instagram.com/poseidon_arqeng?r=nametag"
+      target="_blank"
+      class="contact-card fade-in">
+
+        <div class="contact-icon">📸</div>
+
+        <div class="contact-label">Instagram</div>
+
+        <div class="contact-value">
+          @poseidon_arqeng
+        </div>
+
+      </a>
+
+      <a href="mailto:poseidonarqeng@gmail.com"
+      class="contact-card fade-in">
+
+        <div class="contact-icon">✉️</div>
+
+        <div class="contact-label">E-mail</div>
+
+        <div class="contact-value">
+          poseidonarqeng@gmail.com
+        </div>
+
+      </a>
+
+    </div>
+
+    <a href="https://wa.me/5561991230947?text=Ol%C3%A1%20Wesley!%20Vi%20o%20site%20da%20Poseidon%20ArqEng%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20meu%20projeto."
+    target="_blank"
+    class="btn btn-primary fade-in"
+    style="padding:22px 48px;font-size:15px;">
+      SOLICITAR ORÇAMENTO AGORA →
+    </a>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="footer-brand">
+    POSEIDON <span>ARQENG</span>
+  </div>
+
+  <div class="footer-copy">
+    © 2026 Poseidon ArqEng. Todos os direitos reservados.
+  </div>
+
+</footer>
+
+<!-- FLOATING BUTTON -->
+
+<a href="https://wa.me/5561991230947?text=Ol%C3%A1%20Wesley!%20Vi%20o%20site%20da%20Poseidon%20ArqEng%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20meu%20projeto."
+target="_blank"
+class="whatsapp-float"
+aria-label="WhatsApp">
+
+<svg viewBox="0 0 24 24">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/>
+</svg>
+
+</a>
+
+<script>
+
+// HEADER
+
+const header = document.getElementById('header');
+
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// HERO BG
+
+const heroBg = document.getElementById('heroBg');
+
+setTimeout(() => {
+  heroBg.classList.add('loaded');
+}, 100);
+
+// MENU
+
+function toggleMenu(){
+
+  const nav = document.getElementById('nav');
+  const hamburger = document.getElementById('hamburger');
+
+  nav.classList.toggle('open');
+
+  const spans = hamburger.querySelectorAll('span');
+
+  if(nav.classList.contains('open')){
+    spans[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
+  }else{
+    spans.forEach(span=>{
+      span.style.transform = '';
+      span.style.opacity = '';
+    });
+  }
+
+}
+
+function closeMenu(){
+
+  const nav = document.getElementById('nav');
+  nav.classList.remove('open');
+
+  const spans = document.querySelectorAll('.hamburger span');
+
+  spans.forEach(span=>{
+    span.style.transform = '';
+    span.style.opacity = '';
+  });
+
+}
+
+// FADE IN
+
+const observer = new IntersectionObserver((entries)=>{
+
+  entries.forEach(entry=>{
+
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+
+  });
+
+},{
+  threshold:0.15
+});
+
+document.querySelectorAll('.fade-in').forEach(el=>{
+  observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
